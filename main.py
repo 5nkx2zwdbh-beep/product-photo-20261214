@@ -35,6 +35,13 @@ def validate(line):
         raise ValueError(f"anchors missing: {missing}")
     if "ceramic mug" not in lowered:
         raise ValueError("the filled example went missing")
+    # Every photographic decision is a slot in the template
+    # and a concrete choice in the mug example: surface,
+    # background, angle, lens and style all locked twice.
+    for slot in ("[surface]", "[background]", "[angle]", "[style]"):
+        assert slot in lowered, f"slot {slot} unlocked"
+    assert "85mm" in lowered and "45-degree" in lowered
+    assert len(words) < 120, "the cap is the contest rule"
     return line
 
 
